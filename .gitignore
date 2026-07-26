@@ -1,0 +1,10 @@
+Store.App/bin
+Store.App/obj
+
+Store.Core/bin
+Store.Core/obj
+
+Store.UI/node_modules
+Store.UI/.vscode
+Store.UI/bin
+Store.UI/obj
