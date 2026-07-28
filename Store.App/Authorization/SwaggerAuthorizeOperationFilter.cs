@@ -1,5 +1,5 @@
 ﻿using Microsoft.AspNetCore.Authorization;
-using Microsoft.OpenApi.Models;
+using Microsoft.OpenApi;
 using Swashbuckle.AspNetCore.SwaggerGen;
 
 namespace Store.App.Authorization
@@ -17,16 +17,11 @@ namespace Store.App.Authorization
 
             if (hasAuthorize == true)
             {
-                operation.Responses.Add("401", new OpenApiResponse { Description = "Unauthorized" });
-
-                var oAuthScheme = new OpenApiSecurityScheme
-                {
-                    Reference = new OpenApiReference { Type = ReferenceType.SecurityScheme, Id = "oauth2" }
-                };
-
-                operation.Security =
+                operation?.Responses?.Add("401", new OpenApiResponse { Description = "Unauthorized" });
+                var oAuthSchemeRef = new OpenApiSecuritySchemeReference("oauth2");
+                operation?.Security =
                 [
-                    new() { [oAuthScheme] = [] }
+                    new OpenApiSecurityRequirement { [oAuthSchemeRef] = [] }
                 ];
             }
         }

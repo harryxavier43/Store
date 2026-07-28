@@ -17,19 +17,19 @@ using Store.App.Services.Email;
 using System.Reflection;
 using System.Security.Cryptography.X509Certificates;
 using static OpenIddict.Abstractions.OpenIddictConstants;
-using Microsoft.OpenApi.Models;
+using Microsoft.OpenApi;
 using Store.App.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
-var connectionString = builder.Configuration.GetConnectionString("MariaDbConnection") ??
-                throw new InvalidOperationException("Connection string 'MariaDbConnection' not found.");
+var connectionString = builder.Configuration.GetConnectionString("DBConnection") ??
+                throw new InvalidOperationException("Connection string 'DBConnection' not found.");
 
 var migrationsAssembly = typeof(Program).GetTypeInfo().Assembly.GetName().Name;
 
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
 {
-    options.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString), b => b.MigrationsAssembly(migrationsAssembly));
+    options.UseMySQL(connectionString, b => b.MigrationsAssembly(migrationsAssembly));
     options.UseOpenIddict();
 });
 
@@ -222,7 +222,10 @@ app.MapStaticAssets();
 
 if (app.Environment.IsDevelopment())
 {
-    app.UseSwagger();
+    app.UseSwagger(options =>
+    {
+        options.OpenApiVersion = Microsoft.OpenApi.OpenApiSpecVersion.OpenApi3_1;
+    });
     app.UseSwaggerUI(c =>
     {
         c.DocumentTitle = "Swagger UI - Store";
