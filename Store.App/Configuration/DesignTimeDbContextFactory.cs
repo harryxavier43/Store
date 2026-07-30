@@ -21,9 +21,8 @@ namespace Store.App.Configuration
             var builder = new DbContextOptionsBuilder<ApplicationDbContext>();
             var migrationsAssembly = typeof(Program).GetTypeInfo().Assembly.GetName().Name;
 
-            builder.UseMySql(
-                configuration["ConnectionStrings:MariaDbConnection"],
-                ServerVersion.AutoDetect(configuration["ConnectionStrings:MariaDbConnection"]),
+            builder.UseNpgsql(
+                configuration["ConnectionStrings:PostgresConnection"],
                  b => b.MigrationsAssembly(migrationsAssembly));
             builder.UseOpenIddict();
 
