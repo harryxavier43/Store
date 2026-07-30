@@ -1,7 +1,7 @@
-<div class="app-component app-container">
+<div class="app-component app-container" style="background-color: black;">
   <ngx-toasta></ngx-toasta>
 
-  <nav id="header" class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top">
+  <nav id="header" class="navbar navbar-expand-lg navbar-dark background-color: red fixed-top" style="background-color: olive;">
     <div class="container-xl px-md-3 px-xxl-4">
       <a ngPreserveWhitespaces class="navbar-brand" routerLink="/" (click)="isMenuCollapsed = true">
         <img src="images/logo-white.png" class="d-inline-block align-top" alt="logo">
@@ -102,8 +102,7 @@
         Loaded!
       </h1>
       <p>
-        QUICK APPLICATION SYSTEM - <span style="font-style:italic">quick</span>App &copy;
-        <a class="text-link" href="https://www.ebenmonney.com">WWW.EBENMONNEY.COM</a>
+        ECOMMERCE SYSTEM
       </p>
     </div>
   </div>
@@ -114,13 +113,11 @@
     <div class="footer-height"></div>
   </main>
 
-  <footer class="footer fixed-bottom">
+  <footer class="footer fixed-bottom" style="background-color: olive">
     <div class="container">
       <p class="text-center text-muted">
-        <span style="font-style:italic">quick</span>App &copy; {{getYear()}}
-        <a class="text-link" href="https://www.ebenmonney.com" target="_blank">www.ebenmonney.com</a>
-        <!--<span class="small display-none">- Powered by <a href="https://www.ebenmonney.com/quickapp"
-        target="_blank"><span style="font-style:italic">quick</span>App</a></span>-->
+        <span>GNB Enterprise &copy; {{getYear()}} </span>
+        <a class="text-link" href="https://github.com/harryxavier43" target="_blank">Copyright</a>
       </p>
     </div>
   </footer>
