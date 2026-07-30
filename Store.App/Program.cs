@@ -22,14 +22,14 @@ using Store.App.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
-var connectionString = builder.Configuration.GetConnectionString("MariaDbConnection") ??
-                throw new InvalidOperationException("Connection string 'MariaDbConnection' not found.");
+var connectionString = builder.Configuration.GetConnectionString("PostgresConnection") ??
+                throw new InvalidOperationException("Connection string 'PostgresConnection' not found.");
 
 var migrationsAssembly = typeof(Program).GetTypeInfo().Assembly.GetName().Name;
 
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
 {
-    options.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString), b => b.MigrationsAssembly(migrationsAssembly));
+    options.UseNpgsql(connectionString, b => b.MigrationsAssembly(migrationsAssembly));
     options.UseOpenIddict();
 });
 
