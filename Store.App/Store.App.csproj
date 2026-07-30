@@ -10,7 +10,13 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="AutoMapper" Version="13.0.1" />
+    <PackageReference Include="AutoMapper" Version="13.0.1" >
+      <!--
+      Recursion bug - https://github.com/advisories/GHSA-rvv3-g6hj-g44x
+      Mitigated by adding a MaxDepth to avoid stack overflow
+      -->
+      <NoWarn>NU1903;GHSA-rvv3-g6hj-g44x</NoWarn>
+    </PackageReference>
     <PackageReference Include="FluentValidation.AspNetCore" Version="11.3.1" />
     <PackageReference Include="MailKit" Version="4.17.0" />
     <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.3" />

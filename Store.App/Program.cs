@@ -2,7 +2,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Logging;
-using AutoMapper;
+using AutoMapper.Internal;
 using OpenIddict.Validation.AspNetCore;
 using Quartz;
 using Store.Core.Infrastructure;
@@ -21,6 +21,13 @@ using Microsoft.OpenApi.Models;
 using Store.App.Services;
 
 var builder = WebApplication.CreateBuilder(args);
+
+//Adding fix for automapper issue with upgrading to commercial version.
+
+builder.Services.AddAutoMapper(cfg => 
+{
+    cfg.Internal().ForAllMaps((typeMap, mappingExpression) => mappingExpression.MaxDepth(64));
+});
 
 var connectionString = builder.Configuration.GetConnectionString("PostgresConnection") ??
                 throw new InvalidOperationException("Connection string 'PostgresConnection' not found.");
